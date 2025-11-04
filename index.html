@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LivroMoz | Biblioteca Digital Redesenhada</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="header-content">
+      <h1 class="logo"><a href="/">LivroMoz</a></h1>
+      <nav aria-label="Navegação Principal">
+        <ul>
+          <li><a href="#" id="nav-biblioteca" aria-current="page">Biblioteca</a></li>
+          <li><a href="#" id="nav-exames">Exames</a></li>
+          <li><a href="#" id="nav-conta">Conta</a></li>
+        </ul>
+      </nav>
+    </div>
+    <button id="btn-lista-leitura" aria-label="Ver Lista de Leitura">
+      <span class="icon-leitura">📚</span> Lista de Leitura (<span id="count-leitura">0</span>)
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Milhares de Livros. Acesso Livre.</h2>
+      <p>Seu recurso número 1 para material de estudo em Moçambique.</p>
+    </section>
+
+    <div id="biblioteca-content">
+      <section class="controles">
+        <form id="form-busca" role="search" class="busca-input-container">
+          <input type="text" id="input-busca" placeholder="Buscar por título, categoria ou autor..." aria-label="Campo de busca de livros">
+          <span class="icon-search">🔍</span>
+        </form>
+
+        <div class="ordenacao">
+          <label for="select-ordenacao">Ordenar por:</label>
+          <select id="select-ordenacao" aria-controls="lista-livros">
+            <option value="data-recente">Mais Recente</option>
+            <option value="titulo-az">Título (A-Z)</option>
+            <option value="categoria">Categoria</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="catalogo-principal">
+        <h3 class="catalogo-titulo">Livros Disponíveis</h3>
+        <ul id="lista-livros" class="grid-livros" aria-live="polite">
+          <p id="loading-message">Carregando a biblioteca digital...</p>
+        </ul>
+        <p id="no-results" style="display: none; text-align: center; margin-top: 30px;">
+          Nenhum livro encontrado. Tente ajustar os termos de busca.
+        </p>
+      </section>
+    </div>
+
+    <div id="exames-content" style="display: none;">
+      <section class="hero exames-hero">
+        <h2>Acervo de Exames Resolvidos</h2>
+        <p>Preparação garantida para Exames Nacionais e de Admissão.</p>
+      </section>
+      <div class="lista-exames">
+        <h3 class="catalogo-titulo">Exames em Destaque</h3>
+        <p>Esta seção pode ser expandida com lógica de busca e ordenação para exames, conforme necessário.</p>
+        <ul id="exames-list" class="grid-livros">
+          <li class="livro-card">
+            <article>
+              <h3>Exame de Admissão UEM 2023 (Matemática)</h3>
+              <p class="categoria">Ano: 2023</p>
+              <button class="btn-acao">Download PDF</button>
+            </article>
+          </li>
+          <li class="livro-card">
+            <article>
+              <h3>Exame Nacional 12ª Classe 2022 (Português)</h3>
+              <p class="categoria">Disciplina: Português</p>
+              <button class="btn-acao">Download PDF</button>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2024 LivroMoz. Educação Livre e Acessível.</p>
+    <div class="social-links">
+      <a href="#">Facebook</a> |
+      <a href="#">WhatsApp</a>
+    </div>
+  </footer>
+
+  <div id="modal-leitura" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h3 id="modal-title">📚 Sua Lista de Leitura</h3>
+        <span class="close-button" aria-label="Fechar">&times;</span>
+      </header>
+      <div class="modal-body">
+        <ul id="lista-leitura-modal">
+        </ul>
+        <p id="leitura-vazia" style="text-align: center; margin-top: 20px; display: none;">Sua lista está vazia. Adicione livros do catálogo!</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-registo" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-registo">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h3 id="modal-title-registo">✨ Criar Conta LivroMoz</h3>
+        <span class="close-button" id="close-registo" aria-label="Fechar">&times;</span>
+      </header>
+      <div class="modal-body">
+        <form id="form-registo">
+          <div class="form-group">
+            <label for="reg-nome">Nome Completo</label>
+            <input type="text" id="reg-nome" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">E-mail (Será o seu login)</label>
+            <input type="email" id="reg-email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-senha">Senha</label>
+            <input type="password" id="reg-senha" required>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-escolaridade">Nível de Escolaridade</label>
+            <select id="reg-escolaridade" required>
+              <option value="" disabled selected>Selecione o seu nível</option>
+              <option value="primario">Ensino Primário (1ª - 6ª Classe)</option>
+              <option value="secundario1">Ensino Secundário - 1º Ciclo (7ª - 9ª Classe)</option>
+              <option value="secundario2">Ensino Secundário - 2º Ciclo (10ª - 12ª Classe)</option>
+              <option value="tecnico">Ensino Técnico-Profissional</option>
+              <option value="superior">Ensino Superior (Universidade)</option>
+              <option value="posgraduacao">Pós-Graduação/Outro</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-acao primary">Registar</button>
+          <p class="feedback-message" id="registo-feedback" style="margin-top: 15px;"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

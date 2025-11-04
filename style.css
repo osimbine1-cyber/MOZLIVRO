@@ -1,0 +1,380 @@
+/* RESET BÁSICO E TIPOGRAFIA */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #1a1a2e; /* Fundo Escuro Suave */
+  color: #f4f4f9; /* Texto Claro */
+  line-height: 1.6;
+}
+
+a {
+  color: #8be9fd; /* Cor de Destaque */
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* 1. HEADER E NAVEGAÇÃO (FLEXBOX) */
+header {
+  background-color: #16213e;
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.logo a {
+  font-size: 1.8em;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: #ccc;
+  padding: 5px 0;
+  transition: color 0.3s;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: #8be9fd;
+  text-decoration: none;
+  border-bottom: 2px solid #8be9fd;
+}
+
+#btn-lista-leitura {
+  background-color: #e94560;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+#btn-lista-leitura:hover {
+  background-color: #c73c52;
+}
+
+/* 2. MAIN LAYOUT E HERO SECTION */
+main {
+  padding: 20px 5%;
+}
+
+.hero {
+  text-align: center;
+  padding: 40px 0;
+  margin-bottom: 30px;
+  background: linear-gradient(135deg, #16213e, #0f3460);
+  border-radius: 8px;
+}
+
+.hero h2 {
+  font-size: 2.5em;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: #ccc;
+  font-size: 1.1em;
+}
+
+/* 3. CONTROLES (BUSCA E ORDENAÇÃO) */
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 40px;
+  align-items: center;
+}
+
+.busca-input-container {
+  flex-grow: 1;
+  position: relative;
+}
+
+#input-busca {
+  width: 100%;
+  padding: 10px 40px 10px 15px;
+  border: 1px solid #3e4c6c;
+  border-radius: 5px;
+  background-color: #27344e;
+  color: #f4f4f9;
+  font-size: 1em;
+}
+
+.icon-search {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ccc;
+}
+
+.ordenacao select {
+  padding: 10px 15px;
+  border: 1px solid #3e4c6c;
+  border-radius: 5px;
+  background-color: #27344e;
+  color: #f4f4f9;
+  cursor: pointer;
+}
+
+/* 4. CATÁLOGO DE LIVROS (CSS GRID) */
+.catalogo-titulo {
+  font-size: 1.8em;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #3e4c6c;
+  padding-bottom: 10px;
+}
+
+.grid-livros {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* ESTILO DO CARTÃO DE LIVRO */
+.livro-card {
+  background-color: #16213e;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease-in-out;
+}
+
+.livro-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.6);
+}
+
+.livro-card h3 {
+  color: #8be9fd;
+  font-size: 1.2em;
+  margin-bottom: 10px;
+}
+
+.livro-card .categoria,
+.livro-card .data,
+.livro-card .autor {
+  color: #ccc;
+  font-size: 0.9em;
+  margin-bottom: 5px;
+}
+
+.btn-acao {
+  background-color: #e94560;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 15px;
+  width: 100%;
+  transition: background-color 0.3s;
+}
+
+.btn-acao:hover {
+  background-color: #c73c52;
+}
+
+.btn-acao.remover {
+  background-color: #4e4a6e;
+}
+
+.btn-acao.remover:hover {
+  background-color: #6a669a;
+}
+
+.btn-acao.primary {
+  background-color: #8be9fd;
+  color: #1a1a2e;
+  font-weight: 700;
+}
+
+.btn-acao.primary:hover {
+  background-color: #64d9f6;
+}
+
+/* 5. RODAPÉ */
+footer {
+  text-align: center;
+  padding: 20px 5%;
+  margin-top: 50px;
+  border-top: 1px solid #3e4c6c;
+  color: #aaa;
+  font-size: 0.9em;
+}
+
+.social-links a {
+  margin: 0 10px;
+}
+
+/* 6. MEDIA QUERIES (RESPONSIVIDADE) */
+@media (min-width: 768px) {
+  .grid-livros {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-livros {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .controles {
+    flex-wrap: nowrap;
+  }
+}
+
+/* 7. ESTILOS DAS MODAIS */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.modal-content {
+  background-color: #1a1a2e;
+  margin: 5% auto;
+  padding: 20px;
+  border: 1px solid #3e4c6c;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 700px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.3s;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #3e4c6c;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.close-button {
+  color: #aaa;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.close-button:hover,
+.close-button:focus {
+  color: #e94560;
+  text-decoration: none;
+}
+
+#lista-leitura-modal {
+  list-style: none;
+  padding: 0;
+}
+
+#lista-leitura-modal li {
+  background-color: #16213e;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#lista-leitura-modal li span {
+  color: #8be9fd;
+  font-weight: 600;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 8. ESTILOS DE FORMULÁRIO (REGISTO) */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #ccc;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #3e4c6c;
+  border-radius: 5px;
+  background-color: #27344e;
+  color: #f4f4f9;
+  font-size: 1em;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+}
+
+.feedback-message.success {
+  color: #00d084;
+}
+
+.feedback-message.error {
+  color: #e94560;
+}
+
+/* Utilitário para acessibilidade (Screen Reader Only) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
